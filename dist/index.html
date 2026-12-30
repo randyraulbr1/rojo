@@ -66,6 +66,8 @@ function renderArtists(box){
     b.onclick=()=>{favoriteView=false;document.getElementById('search').value=a.name;document.getElementById('library').click();window.scrollTo({top:0,behavior:'smooth'});window.rojoQueue=a.ids.slice();playAt(songs.findIndex(s=>s.id===a.ids[0]))};box.append(b)});
 }
 
+// Lista canónica: solo artistas reconocidos, una entrada por artista.
+libraryArtists=function(){const out=[];const norm=x=>cleanText(x).replace(/[^a-z0-9]+/g,' ').trim();for(const name of KNOWN_ARTISTS){const k=norm(name);const ids=songs.filter(s=>norm(s.name).includes(k)).map(s=>s.id);if(ids.length)out.push({name,ids:[...new Set(ids)]})}return out.sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'}))};
 renderArtists(document.getElementById('artistButtons'));
 (function(){
   const brand=document.querySelector('.brand');if(brand&&!document.getElementById('brandVersion')){const v=document.createElement('small');v.id='brandVersion';v.textContent='v21';v.style='font-size:10px;letter-spacing:.08em;color:#f08b94;font-weight:700;margin-left:2px';brand.appendChild(v)}
