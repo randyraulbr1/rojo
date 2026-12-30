@@ -70,7 +70,7 @@ function renderArtists(box){
 libraryArtists=function(){const out=KNOWN_ARTISTS.map(name=>({name,ids:[]}));const norm=x=>cleanText(x).replace(/[^a-z0-9]+/g,' ').trim();for(const s of songs){const full=norm(s.name);let best=-1,pos=1e9;KNOWN_ARTISTS.forEach((name,i)=>{const p=full.indexOf(norm(name));if(p>=0&&p<pos){pos=p;best=i}});if(best>=0&&!out[best].ids.includes(s.id))out[best].ids.push(s.id)}return out.filter(a=>a.ids.length).sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'}))};
 renderArtists(document.getElementById('artistButtons'));
 (function(){
-  const brand=document.querySelector('.brand');if(brand&&!document.getElementById('brandVersion')){const v=document.createElement('small');v.id='brandVersion';v.textContent='v29';v.style='font-size:10px;letter-spacing:.08em;color:#f08b94;font-weight:700;margin-left:2px';brand.appendChild(v)}document.querySelectorAll('body *').forEach(e=>{if(e.childNodes.length===1&&e.firstChild.nodeType===3&&e.textContent.includes('VERSIÓN v19'))e.textContent='VERSIÓN v29 · ROJO actualizado'});
+  const brand=document.querySelector('.brand');if(brand&&!document.getElementById('brandVersion')){const v=document.createElement('small');v.id='brandVersion';v.textContent='v31';v.style='font-size:10px;letter-spacing:.08em;color:#f08b94;font-weight:700;margin-left:2px';brand.appendChild(v)}document.querySelectorAll('body *').forEach(e=>{if(e.childNodes.length===1&&e.firstChild.nodeType===3&&/VERSIÓN v\d+/.test(e.textContent))e.textContent='VERSIÓN v31 · ROJO actualizado'});
   // Repetir: apagado -> todas -> una
   const rb=$('repeat');let mode=localStorage.getItem('rojoRepeat');if(!['off','all','one'].includes(mode))mode='off';
   const labels={off:'Repetir: apagado',all:'Repetir todas',one:'Repetir una'};
