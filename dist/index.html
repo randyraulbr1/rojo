@@ -68,6 +68,7 @@ function renderArtists(box){
 
 renderArtists(document.getElementById('artistButtons'));
 (function(){
+  const brand=document.querySelector('.brand');if(brand&&!document.getElementById('brandVersion')){const v=document.createElement('small');v.id='brandVersion';v.textContent='v21';v.style='font-size:10px;letter-spacing:.08em;color:#f08b94;font-weight:700;margin-left:2px';brand.appendChild(v)}
   // Repetir: apagado -> todas -> una
   const rb=$('repeat');let mode=localStorage.getItem('rojoRepeat');if(!['off','all','one'].includes(mode))mode='off';
   const labels={off:'Repetir: apagado',all:'Repetir todas',one:'Repetir una'};
