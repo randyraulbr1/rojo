@@ -128,4 +128,9 @@ renderArtists(document.getElementById('artistButtons'));
   audio.addEventListener('loadedmetadata',()=>{const v=songs[current]&&Number(localStorage.getItem('rojo-pos-'+songs[current].id));if(v&&v<audio.duration-2)audio.currentTime=v});
   const clean=()=>{if(!db)return false;const tx=db.transaction('songs','readwrite'),st=tx.objectStore('songs'),q=st.getAll();q.onsuccess=()=>{const seen=new Set();for(const s of q.result){const k=(s.name||'').toLowerCase()+'|'+(s.file?.size||0);if(seen.has(k))st.delete(s.id);else seen.add(k)}};return true};let n=0;const t=setInterval(()=>{if(clean()||++n>20)clearInterval(t)},250);
 })();
+</script><script>
+(function(){
+  const top=document.querySelector('.top');if(top&&!document.getElementById('appVersion')){const v=document.createElement('span');v.id='appVersion';v.className='muted small';v.textContent='ROJO v20';top.insertBefore(v,top.firstChild)}
+  const nav=document.querySelector('.nav');const zip=document.getElementById('addZip');if(nav&&zip&&!document.getElementById('nav-options')){const b=document.createElement('button');b.id='nav-options';b.innerHTML='<span>⚙</span><span>Opciones</span>';b.onclick=()=>{zip.scrollIntoView({behavior:'smooth',block:'center'});zip.focus()};nav.appendChild(b);zip.textContent='＋ Importar ZIP (Opciones)'}
+})();
 </script></body></html>
